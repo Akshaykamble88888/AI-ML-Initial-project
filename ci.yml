@@ -1,0 +1,17 @@
+name: ML CI Pipeline
+
+on: [push]
+
+jobs:
+
+ build:
+
+  runs-on: ubuntu-latest
+
+   steps:
+
+  - name: Checkout Code
+    uses: actions/checkout@v2
+
+  - name: Build Docker Image
+    run: docker build -t ml-devops-project .
